@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ficha de Preparação - Almoços da Semana</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+        
+        .prep-info {
+            background: #fff3e0;
+            padding: 20px;
+            border-left: 5px solid #ff9800;
+            margin: 20px;
+            border-radius: 10px;
+        }
+        
+        .prep-info h3 {
+            color: #e65100;
+            margin-bottom: 10px;
+        }
+        
+        .categories {
+            padding: 20px;
+        }
+        
+        .category {
+            margin-bottom: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .category-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid;
+        }
+        
+        .category:nth-child(1) .category-header {
+            border-bottom-color: #4CAF50;
+        }
+        
+        .category:nth-child(2) .category-header {
+            border-bottom-color: #2196F3;
+        }
+        
+        .category:nth-child(3) .category-header {
+            border-bottom-color: #FF9800;
+        }
+        
+        .category:nth-child(4) .category-header {
+            border-bottom-color: #9C27B0;
+        }
+        
+        .icon {
+            font-size: 2em;
+            margin-right: 15px;
+        }
+        
+        h2 {
+            color: #333;
+            font-size: 1.5em;
+        }
+        
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .option {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .option:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        
+        .option.selected {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 5px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .option.selected .option-detail {
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .option.selected::after {
+            content: "✓";
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: white;
+            color: #667eea;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .option-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .option.selected .option-title {
+            color: white;
+        }
+        
+        .option-detail {
+            font-size: 0.9em;
+            color: #666;
+        }
+        
+        .protein-badge {
+            display: inline-block;
+            background: #4CAF50;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            margin-left: 5px;
+        }
+        
+        .option.selected .protein-badge {
+            background: white;
+            color: #4CAF50;
+        }
+        
+        .combo-suggestion {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            margin: 20px;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .combo-suggestion h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .combo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .combo-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .combo-title {
+            font-weight: bold;
+            color: #e91e63;
+            margin-bottom: 10px;
+        }
+        
+        .combo-items {
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+        
+        .storage-tips {
+            background: #e8f5e9;
+            margin: 20px;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #4CAF50;
+        }
+        
+        .storage-tips h3 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+        
+        .storage-tips ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .storage-tips li {
+            padding: 5px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .storage-tips li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        
+        .selection-summary {
+            background: #f3e5f5;
+            margin: 20px;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #9c27b0;
+            display: none;
+        }
+        
+        .selection-summary.active {
+            display: block;
+        }
+        
+        .selection-summary h3 {
+            color: #6a1b9a;
+            margin-bottom: 15px;
+        }
+        
+        .selection-category {
+            margin-bottom: 10px;
+        }
+        
+        .selection-category strong {
+            color: #4a148c;
+        }
+        
+        .clear-button {
+            background: #ff5722;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .clear-button:hover {
+            background: #f4511e;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 87, 34, 0.3);
+        }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const options = document.querySelectorAll('.option');
+            const summaryDiv = document.getElementById('selection-summary');
+            
+            options.forEach(option => {
+                option.addEventListener('click', function() {
+                    this.classList.toggle('selected');
+                    updateSummary();
+                });
+            });
+            
+            function updateSummary() {
+                const selections = {
+                    'Molhos & Pastas': [],
+                    'Vegetais & Saladas': [],
+                    'Bases Carboidratos': [],
+                    'Proteínas Adicionais': []
+                };
+                
+                document.querySelectorAll('.category').forEach(category => {
+                    const categoryName = category.querySelector('h2').textContent.replace(' (Preparar Domingo)', '').replace(' (Preparar na Hora - 10-15min)', '').replace(' (Opcional para você)', '');
+                    const selectedOptions = category.querySelectorAll('.option.selected .option-title');
+                    
+                    selectedOptions.forEach(option => {
+                        selections[categoryName].push(option.textContent.replace('Proteína', '').trim());
+                    });
+                });
+                
+                let hasSelection = false;
+                let summaryHTML = '<h3>🍽️ Sua Seleção para o Almoço</h3>';
+                
+                for (const [category, items] of Object.entries(selections)) {
+                    if (items.length > 0) {
+                        hasSelection = true;
+                        summaryHTML += `<div class="selection-category"><strong>${category}:</strong> ${items.join(', ')}</div>`;
+                    }
+                }
+                
+                if (hasSelection) {
+                    summaryDiv.innerHTML = summaryHTML + '<button class="clear-button" onclick="clearAll()">Limpar Seleção</button>';
+                    summaryDiv.classList.add('active');
+                } else {
+                    summaryDiv.classList.remove('active');
+                }
+            }
+            
+            window.clearAll = function() {
+                document.querySelectorAll('.option.selected').forEach(option => {
+                    option.classList.remove('selected');
+                });
+                document.getElementById('selection-summary').classList.remove('active');
+            }
+        });
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍱 Ficha de Preparação Semanal</h1>
+            <p class="subtitle">Monte seu almoço rápido e nutritivo!</p>
+        </header>
+        
+        <div class="prep-info">
+            <h3>📅 Preparação de Domingo</h3>
+            <p><strong>Tempo estimado:</strong> 1h30 - 2h para preparar tudo</p>
+            <p><strong>Objetivo:</strong> Ter componentes prontos para montar almoços completos em menos de 15 minutos na segunda e terça</p>
+        </div>
+        
+        <div class="categories">
+            <div class="category">
+                <div class="category-header">
+                    <span class="icon">🥣</span>
+                    <h2>Molhos & Pastas (Preparar Domingo)</h2>
+                </div>
+                <div class="options-grid">
+                    <div class="option">
+                        <div class="option-title">Hummus Clássico<span class="protein-badge">Proteína</span></div>
+                        <div class="option-detail">Grão de bico, tahine, limão, alho</div>
+                    </div>
+                    <div class="option">
+                        <div class="option-title">Molho de Amendoim<span class="protein-badge">Proteína</span></div>
+                        <div class="option-detail">Pasta de amendoim, shoyu, gengibre, limão</div>
+                    </div>
+                    <div class="option">
+                        <div class="option-title">Pesto de Manjericão</div>
+                        <div class="option-detail">Manjericão, azeite, castanhas, alho</div>
+                    </div>
+                    <div class="option">
+                        <div class="option-title">Molho Tahine<span class="protein-badge">Proteína</span></div>
+                        <div class="option-detail">Tahine, limão, alho, cominho</div>
+                    </div>
+                    <div class="option">
+                        <div class="option-title">Vinagrete Brasileiro</div>
+                        <div class="option-detail">Tomate, cebola, pimentão, vinagre</div>
+                    </div>
+                    <div class="option">
+                        <div class="option-title">Molho de Ervas</div>
+                        <div class="option-detail">Azeite, salsinha, cebolinha, alho, limão</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="category">
+                <div class="category-header">
+                    <span class="icon">🥗</span>
+                    <h2>Vegetais & Saladas (Preparar Domingo)</h2>
+                </div>
+                <div class="options-grid">
+                    <div class="option">
+                        <div class="option-title">Cenoura Ralada</div>
+                        <div class="option-detail">Temperada com limão e sal</div>
+                    </div>
+                    <div class="option">
+                        <div class="option-title">Beterraba Ralada</div>
+                        <div class="option-detail">Crua ou cozida, com vinagre</div>
+                    </div>
+                    <div class="option">
+                        <div class="option-title">Repolho Roxo Fatiado</div>
+                        <div class="option-detail">Fino, com vinagre de maçã</div>
+                    </div>
+                    <div class="option">
+                        <div class="option-title">Mix de Folhas</div>
+                        <div class="option-detail">Alface, rúcula, agrião lavados</div>
+                    </div>
+                    <div class="option">
+                        <div class="option-title">Pepino em Cubos</div>
+                        <div class="option-detail">Com sal e limão</div>
+                    </div>
+                    <div class="option">
+                        <div class="option-title">Tomate Cereja</div>
+                        <div class="option-detail">Cortados ao meio, temperados</div>
+                    </div>
+                    <div class="option">
+                        <div class="option-title">Brócolis Branqueado</div>
+                        <div class="option-detail">Pré-cozido, crocante</div>
+                    </div>
+                    <div class="option">
+                        <div class="option-title">Feijão Cozido<span class="protein-badge">Proteína</span></div>
+                        <div class="option-detail">Preto, carioca ou branco temperado</div>
+                    </div>
+                    <div class="option">
+                        <div class="option-title">Grão de Bico<span class="protein-badge">Proteína</span></div>
+                        <div class="option-detail">Cozido ou assado crocante</div>
+                    </div>
+                    <div class="option">
+                        <div class="option-title">Lentilha Cozida<span class="protein-badge">Proteína</span></div>
+                        <div class="option-detail">Temperada com ervas</div>
+                    </div>
+                    <div class="option">
+                        <div class="option-title">Tofu Marinado<span class="protein-badge">Proteína</span></div>
+                        <div class="option-detail">Em cubos, com shoyu e gengibre</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="category">
+                <div class="category-header">
+                    <span class="icon">🍚</span>
+                    <h2>Bases Carboidratos (Preparar na Hora - 10-15min)</h2>
+                </div>
+                <div class="options-grid">
+                    <div class="option">
+                        <div class="option-title">Arroz Integral</div>
+                        <div class="option-detail">Cozido na panela de pressão</div>
+                    </div>
+                    <div class="option">
+                        <div class="option-title">Macarrão Integral</div>
+                        <div class="option-detail">Penne, fusilli ou espaguete</div>
+                    </div>
+                    <div class="option">
+                        <div class="option-title">Quinoa</div>
+                        <div class="option-detail">Cozida com caldo de legumes</div>
+                    </div>
+                    <div class="option">
+                        <div class="option-title">Cuscuz Marroquino</div>
+                        <div class="option-detail">Hidratado em 5 minutos</div>
+                    </div>
+                    <div class="option">
+                        <div class="option-title">Polenta Cremosa</div>
+                        <div class="option-detail">Fubá com água e sal</div>
+                    </div>
+                    <div class="option">
+                        <div class="option-title">Batata Doce</div>
+                        <div class="option-detail">Cozida em cubos na água (10 min)</div>
+                    </div>
+                    <div class="option">
+                        <div class="option-title">Mandioca</div>
+                        <div class="option-detail">Cozida na pressão (8-10 min)</div>
+                    </div>
+                    <div class="option">
+                        <div class="option-title">Wrap/Tortilla</div>
+                        <div class="option-detail">Aquecido na frigideira</div>
+                    </div>
+                    <div class="option">
+                        <div class="option-title">Pão Pita</div>
+                        <div class="option-detail">Aquecido ou torrado</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="category">
+                <div class="category-header">
+                    <span class="icon">🍖</span>
+                    <h2>Proteínas Adicionais (Opcional para você)</h2>
+                </div>
+                <div class="options-grid">
+                    <div class="option">
+                        <div class="option-title">Frango Desfiado</div>
+                        <div class="option-detail">Pré-cozido e temperado</div>
+                    </div>
+                    <div class="option">
+                        <div class="option-title">Ovo Cozido</div>
+                        <div class="option-detail">Preparado no domingo</div>
+                    </div>
+                    <div class="option">
+                        <div class="option-title">Atum em Lata</div>
+                        <div class="option-detail">Abrir na hora</div>
+                    </div>
+                    <div class="option">
+                        <div class="option-title">Carne Moída</div>
+                        <div class="option-detail">Refogada e congelada em porções</div>
+                    </div>
+                    <div class="option">
+                        <div class="option-title">Peito de Peru</div>
+                        <div class="option-detail">Fatiado, pronto para usar</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="selection-summary" class="selection-summary"></div>
+        
+        <div class="combo-suggestion">
+            <h3>💡 Sugestões de Combinações Rápidas</h3>
+            <div class="combo-grid">
+                <div class="combo-card">
+                    <div class="combo-title">Bowl Mediterrâneo</div>
+                    <div class="combo-items">
+                        • Cuscuz marroquino<br>
+                        • Hummus + Grão de bico<br>
+                        • Pepino + Tomate cereja<br>
+                        • Molho tahine
+                    </div>
+                </div>
+                <div class="combo-card">
+                    <div class="combo-title">Wrap Colorido</div>
+                    <div class="combo-items">
+                        • Tortilla integral<br>
+                        • Feijão preto + Tofu marinado<br>
+                        • Repolho roxo + Cenoura<br>
+                        • Molho de ervas ou tahine
+                    </div>
+                </div>
+                <div class="combo-card">
+                    <div class="combo-title">Macarrão Proteico</div>
+                    <div class="combo-items">
+                        • Penne integral<br>
+                        • Lentilha cozida<br>
+                        • Brócolis + Tomate<br>
+                        • Pesto de manjericão
+                    </div>
+                </div>
+                <div class="combo-card">
+                    <div class="combo-title">Buddha Bowl</div>
+                    <div class="combo-items">
+                        • Quinoa ou arroz integral<br>
+                        • Mix de folhas<br>
+                        • Beterraba + Cenoura + Grão de bico<br>
+                        • Molho de amendoim
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="storage-tips">
+            <h3>💚 Dicas de Armazenamento</h3>
+            <ul>
+                <li>Guarde vegetais cortados em potes herméticos com papel toalha no fundo</li>
+                <li>Molhos em potes de vidro duram até 5 dias na geladeira</li>
+                <li>Separe as folhas dos outros vegetais para manter a crocância</li>
+                <li>Leguminosas cozidas podem ser congeladas em porções</li>
+                <li>Identifique os potes com etiquetas e data de preparo</li>
+                <li>Tofu marinado fica mais saboroso após 24h na geladeira</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

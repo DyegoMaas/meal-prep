@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Monte seu Prato — Meal Prep (sem lactose • sem micro-ondas)</title>
+  <style>
+    :root{
+      --bg:#0b0f14; /* dark slate */
+      --panel:#111823;
+      --muted:#1a2330;
+      --text:#e6edf3;
+      --soft:#b7c5d3;
+      --accent:#55d4a7;
+      --accent-2:#7aa2f7;
+      --danger:#ff6b6b;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font:16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:radial-gradient(1200px 800px at 20% -20%, #122030 0%, #0b0f14 55%);
+      color:var(--text);
+    }
+    header{
+      position:sticky; top:0; z-index:5; backdrop-filter:saturate(150%) blur(6px);
+      background:linear-gradient(180deg, rgba(11,15,20,.95), rgba(11,15,20,.6));
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .wrap{max-width:1200px; margin:0 auto; padding:18px 20px}
+    .title{display:flex; gap:16px; align-items:center; flex-wrap:wrap}
+    .title h1{margin:0; font-size:clamp(20px, 3.5vw, 32px)}
+    .title .subtitle{color:var(--soft); font-size:14px}
+    .pill{
+      background:linear-gradient(180deg, #172233, #101725); border:1px solid rgba(255,255,255,.08); color:var(--soft);
+      border-radius:999px; padding:6px 12px; font-size:13px; display:inline-flex; align-items:center; gap:8px
+    }
+    .btn{
+      appearance:none; border:1px solid rgba(255,255,255,.08); background:linear-gradient(180deg,#1c2839,#121a28);
+      color:var(--text); padding:10px 14px; border-radius:12px; cursor:pointer; 
+      transition:.2s transform ease, .2s box-shadow ease, .2s border-color ease, .2s background ease;
+      box-shadow:var(--shadow);
+    }
+    .btn:hover{transform:translateY(-1px); border-color:rgba(255,255,255,.16)}
+    .btn.primary{background:linear-gradient(180deg, #1f3b2f, #15261e); border-color:rgba(85,212,167,.35)}
+    .btn.ghost{background:transparent; border-color:rgba(255,255,255,.12)}
+    .btn.small{padding:6px 10px; font-size:13px}
+    .spacer{flex:1}
+
+    main{max-width:1200px; margin:24px auto; padding:0 20px}
+    .grid{
+      display:grid; grid-template-columns: 1.1fr .9fr; gap:20px;
+    }
+    @media (max-width: 960px){.grid{grid-template-columns:1fr}}
+
+    .panel{
+      background:var(--panel); border:1px solid rgba(255,255,255,.06); border-radius:var(--radius); box-shadow:var(--shadow);
+    }
+    .panel .hd{padding:16px 16px 10px; border-bottom:1px solid rgba(255,255,255,.06); display:flex; gap:10px; align-items:center}
+    .panel .hd h2{margin:0; font-size:18px}
+    .panel .bd{padding:16px}
+
+    .section{margin-bottom:12px; border:1px solid rgba(255,255,255,.06); border-radius:14px; overflow:hidden}
+    .section .sec-hd{background:var(--muted); padding:10px 12px; display:flex; align-items:center; gap:10px}
+    .section .sec-hd h3{margin:0; font-size:15px}
+    .section .sec-bd{padding:12px}
+
+    .options{display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:10px}
+    @media (max-width:720px){.options{grid-template-columns:1fr}}
+    .opt{
+      display:flex; gap:10px; align-items:flex-start; padding:10px; border:1px solid rgba(255,255,255,.06); border-radius:12px; background:linear-gradient(180deg,#121a27, #0f1622);
+    }
+    .opt input{margin-top:4px}
+    .opt .meta{font-size:12px; color:var(--soft)}
+    .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px}
+    .tag{font-size:11px; padding:3px 8px; border-radius:999px; border:1px solid rgba(255,255,255,.1); background:rgba(122,162,247,.08)}
+    .tag.green{background:rgba(85,212,167,.08); border-color:rgba(85,212,167,.28)}
+    .tag.warn{background:rgba(255,107,107,.08); border-color:rgba(255,107,107,.28)}
+
+    .toolbar{display:flex; flex-wrap:wrap; gap:8px}
+
+    .summary{
+      display:grid; gap:12px
+    }
+    .summary .totals{padding:14px; border:1px solid rgba(255,255,255,.06); border-radius:14px; background:linear-gradient(180deg,#0f1a14,#0e1712)}
+    .summary .row{display:flex; gap:10px; align-items:center}
+    .progress{height:12px; border-radius:999px; background:#0a1219; border:1px solid rgba(255,255,255,.07); overflow:hidden}
+    .progress>span{display:block; height:100%; background:linear-gradient(90deg, var(--accent), var(--accent-2)); width:0%}
+
+    .chips{display:flex; flex-wrap:wrap; gap:8px}
+    .chip{padding:6px 10px; border-radius:999px; border:1px dashed rgba(255,255,255,.2); font-size:12px}
+
+    .chooser{display:flex; gap:8px; flex-wrap:wrap}
+    .seg{
+      background:var(--muted); border:1px solid rgba(255,255,255,.08); border-radius:12px; display:inline-flex; padding:4px
+    }
+    .seg button{background:transparent; border:none; color:var(--soft); padding:6px 10px; border-radius:8px; cursor:pointer}
+    .seg button.active{background:linear-gradient(180deg,#1c2839,#121a28); color:var(--text)}
+
+    .preplist{display:grid; gap:8px}
+    .task{display:flex; gap:10px; align-items:flex-start; padding:10px; border:1px solid rgba(255,255,255,.06); border-radius:12px; background:linear-gradient(180deg,#121a27, #0f1622)}
+    .task small{color:var(--soft)}
+
+    .ghost{opacity:.7}
+
+    .kbd{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; background:#0a1219; border:1px solid rgba(255,255,255,.1); border-radius:6px; padding:2px 6px; font-size:12px}
+
+    .templates{display:flex; flex-wrap:wrap; gap:8px}
+    .tpl{cursor:pointer; border:1px dashed rgba(255,255,255,.2); border-radius:12px; padding:10px 12px; font-size:12px}
+    .tpl:hover{border-style:solid}
+
+    /* forms */
+    label{display:block}
+    input[type="number"], input[type="text"], select{
+      background:#0a1219; border:1px solid rgba(255,255,255,.1); color:var(--text); border-radius:10px; padding:8px 10px; width:100%
+    }
+    .inline{display:flex; gap:8px; align-items:center}
+
+    .cards{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+    @media (max-width:720px){.cards{grid-template-columns:1fr}}
+
+    .footnote{color:var(--soft); font-size:12px}
+
+    /* print */
+    @media print{
+      header{position:static; background:#fff; color:#000; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+      body{background:#fff; color:#000}
+      .panel, .section{box-shadow:none}
+      .btn, .toolbar, .templates{display:none !important}
+      .grid{grid-template-columns:1fr}
+      .tag,.pill,.chip{border-color:#000}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap title">
+      <div class="pill" title="Sem lactose • Sem micro-ondas">✅ Sem lactose • 🔥 Reaquecimento em fogão/forno</div>
+      <h1>Monte seu Prato</h1>
+      <div class="subtitle">Meal prep para 2ª e 3ª — com proteína vegetal sempre</div>
+      <div class="spacer"></div>
+      <div class="toolbar">
+        <button class="btn ghost" id="btnReset">Limpar seleções</button>
+        <button class="btn" id="btnSalvar">Salvar combinação</button>
+        <button class="btn" id="btnCarregar">Carregar combinação</button>
+        <button class="btn primary" id="btnPrint">Imprimir</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid">
+      <div class="panel" id="builder">
+        <div class="hd">
+          <h2>Construtor de prato</h2>
+          <div class="spacer"></div>
+          <div class="seg" role="tablist" aria-label="Perfil">
+            <button id="perfilVeg" class="active" aria-selected="true">Prato Vegetariano</button>
+            <button id="perfilOniv" aria-selected="false">Prato com Carne (para você)</button>
+          </div>
+        </div>
+        <div class="bd">
+
+          <div class="section" id="sec-bases">
+            <div class="sec-hd"><h3>1) Base (escolha 1)</h3></div>
+            <div class="sec-bd options" id="opts-base"></div>
+          </div>
+
+          <div class="section" id="sec-prot-veg">
+            <div class="sec-hd"><h3>2) Proteína Vegetal (1 principal)</h3></div>
+            <div class="sec-bd options" id="opts-prot-veg"></div>
+          </div>
+
+          <div class="section" id="sec-molhos">
+            <div class="sec-hd"><h3>3) Molho (1)</h3></div>
+            <div class="sec-bd options" id="opts-molhos"></div>
+          </div>
+
+          <div class="section" id="sec-legumes">
+            <div class="sec-hd"><h3>4) Legumes e Verduras (2+)</h3></div>
+            <div class="sec-bd">
+              <div class="chips" id="legenda-gp">
+                <span class="chip">Folhas</span>
+                <span class="chip">Ralos</span>
+                <span class="chip">Picados</span>
+                <span class="chip">Assados</span>
+              </div>
+              <div class="options" id="opts-legumes"></div>
+            </div>
+          </div>
+
+          <div class="section" id="sec-extras">
+            <div class="sec-hd"><h3>5) Extras crocantes e frescos (opcionais)</h3></div>
+            <div class="sec-bd options" id="opts-extras"></div>
+          </div>
+
+          <div class="section ghost" id="sec-carne">
+            <div class="sec-hd"><h3>Carne (opcional, para prato onívoro)</h3></div>
+            <div class="sec-bd options" id="opts-carnes"></div>
+          </div>
+
+          <div class="section">
+            <div class="sec-hd"><h3>Combinações prontas</h3></div>
+            <div class="sec-bd templates" id="templates"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="panel" id="summary">
+        <div class="hd">
+          <h2>Resumo e metas</h2>
+          <div class="spacer"></div>
+          <div class="pill">Meta de proteína por prato: <span id="lblMeta">25–30 g</span></div>
+        </div>
+        <div class="bd summary">
+          <div class="totals">
+            <div class="row" style="justify-content:space-between">
+              <div><strong>Proteína estimada</strong> (<span id="who"></span>)</div>
+              <div><span id="protNum">0</span> g</div>
+            </div>
+            <div class="progress" aria-label="Progresso proteína">
+              <span id="bar" style="width:0%"></span>
+            </div>
+            <div class="footnote">Meta ideal: 25–30 g para o prato vegetariano. Combine proteína vegetal + molho proteico + extras.</div>
+          </div>
+
+          <div class="cards">
+            <div class="section">
+              <div class="sec-hd"><h3>Itens selecionados</h3></div>
+              <div class="sec-bd" id="selecionados"></div>
+            </div>
+            <div class="section">
+              <div class="sec-hd"><h3>Lista de compras rápida</h3></div>
+              <div class="sec-bd">
+                <div class="inline" style="margin-bottom:8px">
+                  <label for="qtdPratos"><small>Quantidade de pratos a preparar</small></label>
+                  <input type="number" id="qtdPratos" min="1" value="4" style="width:90px" />
+                  <button class="btn small" id="btnGerarCompras">Gerar</button>
+                </div>
+                <div id="compras" class="preplist"></div>
+                <div class="footnote">Dica: para domingo, prepare porções já etiquetadas (ex.: <span class="kbd">Tofu — dom</span>).</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="sec-hd"><h3>Plano de Domingo (checklist)</h3></div>
+            <div class="sec-bd preplist" id="planDomingo"></div>
+          </div>
+
+          <div class="section">
+            <div class="sec-hd"><h3>Reaquecimento (sem micro-ondas)</h3></div>
+            <div class="sec-bd">
+              <ul>
+                <li><strong>Frigideira/panela:</strong> 1–3 col. sopa de água/caldo; mexa 2–5 min.</li>
+                <li><strong>Forno 180 °C:</strong> 8–12 min em assadeira para legumes assados/proteínas.</li>
+                <li><strong>Banho-maria:</strong> 5–10 min; ótimo para molhos espessos (homus/satay).</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <template id="tpl-opt-radio">
+    <label class="opt"><input type="radio" name="__NAME__" value="__ID__" />
+      <div>
+        <div><strong>__TITLE__</strong></div>
+        <div class="meta">__DESC__</div>
+        <div class="tags">__TAGS__</div>
+      </div>
+    </label>
+  </template>
+  <template id="tpl-opt-check">
+    <label class="opt"><input type="checkbox" value="__ID__" />
+      <div>
+        <div><strong>__TITLE__</strong></div>
+        <div class="meta">__DESC__</div>
+        <div class="tags">__TAGS__</div>
+      </div>
+    </label>
+  </template>
+
+  <script>
+    // -----------------------------
+    // Dados base (sem lactose)
+    // -----------------------------
+    const molhos = [
+      {id:'homus', nome:'Homus clássico', proteina:4.5, porcao:'3 col. sopa (60–70 g)', tags:['Proteico']},
+      {id:'tahine', nome:'Tahine • limão • alho', proteina:3.5, porcao:'2 col. sopa', tags:['Proteico']},
+      {id:'amendoim', nome:'Satay de amendoim', proteina:7, porcao:'2 col. sopa', tags:['Proteico']},
+      {id:'pesto', nome:'Pesto sem queijo', proteina:3.5, porcao:'2 col. sopa', tags:[]},
+      {id:'balsamico', nome:'Vinagrete balsâmico', proteina:0, porcao:'2 col. sopa', tags:['Leve']},
+    ];
+
+    const protVeg = [
+      {id:'tofu', nome:'Tofu firme assado', proteina:21, porcao:'150 g', tags:['Domingo pronto']},
+      {id:'tempeh', nome:'Tempeh salteado/assado', proteina:23, porcao:'120 g', tags:['Domingo pronto']},
+      {id:'seitan', nome:'Seitan grelhado', proteina:30, porcao:'120 g', tags:['Domingo pronto']},
+      {id:'lentilha', nome:'Lentilha cozida (ragu)', proteina:18, porcao:'200 g', tags:['Panela 20–25 min']},
+      {id:'grao', nome:'Grão-de-bico temperado', proteina:16, porcao:'180 g', tags:['Panela 15–20 min']},
+      {id:'edamame', nome:'Edamame cozido (sem casca)', proteina:17, porcao:'150 g', tags:['Rápido 3–5 min']},
+    ];
+
+    const bases = [
+      {id:'cuscuz', nome:'Cuscuz marroquino', tempo:'5 min', porcao:'1 xíc. pronta', tags:['Água fervente']},
+      {id:'polentina', nome:'Polentina instantânea', tempo:'5–7 min', porcao:'1 concha', tags:['Panela']},
+      {id:'massa', nome:'Macarrão curto', tempo:'8–10 min', porcao:'1 prato', tags:['Panela']},
+      {id:'soba', nome:'Soba/Udon', tempo:'4–6 min', porcao:'1 prato', tags:['Panela']},
+      {id:'quinoa', nome:'Quinoa (pré-cozida dom.)', tempo:'2–4 min', porcao:'1/2 xíc.', tags:['Frigideira + água']},
+      {id:'arroz', nome:'Arroz (pré-cozido dom.)', tempo:'3–5 min', porcao:'1/2–1 xíc.', tags:['Panela + água']},
+      {id:'pure', nome:'Purê de batata (dom.)', tempo:'4–6 min', porcao:'1 concha', tags:['Panela + água/azeite']},
+    ];
+
+    const legumes = [
+      // Folhas
+      {id:'folhas', nome:'Mix de folhas (bem seco)', grupo:'Folhas', tags:['Lavado', '3 dias']},
+      // Ralos
+      {id:'cenoura', nome:'Cenoura ralada', grupo:'Ralos', tags:['3–4 dias']},
+      {id:'beterraba', nome:'Beterraba ralada', grupo:'Ralos', tags:['3–4 dias']},
+      // Picados
+      {id:'pepino', nome:'Pepino picado', grupo:'Picados', tags:['3–4 dias']},
+      {id:'pimentao', nome:'Pimentão em tiras', grupo:'Picados', tags:['3–4 dias']},
+      {id:'cebola', nome:'Cebola-roxa fatiada', grupo:'Picados', tags:['3–4 dias']},
+      {id:'azeitona', nome:'Azeitona fatiada', grupo:'Picados', tags:['3–4 dias']},
+      {id:'tomate', nome:'Tomate cereja (inteiro)', grupo:'Picados', tags:['Cortar só na hora']},
+      // Assados
+      {id:'brocolis', nome:'Brócolis assado', grupo:'Assados', tags:['Forno 20–25 min']},
+      {id:'couveflor', nome:'Couve-flor assada', grupo:'Assados', tags:['Forno 20–25 min']},
+      {id:'abobora', nome:'Abóbora assada', grupo:'Assados', tags:['Forno 25–30 min']},
+      {id:'abobrinha', nome:'Abobrinha assada', grupo:'Assados', tags:['Forno 15–20 min']},
+      {id:'cebolaAssada', nome:'Cebola assada', grupo:'Assados', tags:['Forno 20–25 min']},
+    ];
+
+    const extras = [
+      {id:'amendoa', nome:'Amêndoas picadas', proteina:4, porcao:'1 col. sopa', tags:['Crocante']},
+      {id:'nozes', nome:'Nozes picadas', proteina:3, porcao:'1 col. sopa', tags:['Crocante']},
+      {id:'sementesAbobora', nome:'Sementes de abóbora', proteina:4, porcao:'1 col. sopa', tags:['Crocante']},
+      {id:'gergelim', nome:'Gergelim torrado', proteina:2, porcao:'1 col. sopa', tags:['Crocante']},
+      {id:'ervas', nome:'Ervas frescas (salsa/coentro)', proteina:0, porcao:'a gosto', tags:['Fresco']},
+      {id:'limao', nome:'Gomos de limão', proteina:0, porcao:'a gosto', tags:['Fresco']},
+      {id:'levedura', nome:'Levedura nutricional', proteina:3, porcao:'1 col. sopa', tags:['Sabor “queijo”']},
+    ];
+
+    const carnes = [
+      {id:'frango', nome:'Frango desfiado temperado', proteina:30, porcao:'120–150 g', tags:['3–5 min frigideira']},
+      {id:'bolonhesa', nome:'Carne moída ao molho', proteina:26, porcao:'150 g', tags:['Panela 4–6 min']},
+      {id:'bife', nome:'Bife fatiado', proteina:28, porcao:'130 g', tags:['1–2 min por lado']},
+    ];
+
+    const templates = [
+      {id:'tpl1', nome:'Bowl oriental', base:'soba', prot:'tofu', molho:'amendoim', legs:['brocolis','cenoura'], exs:['gergelim']},
+      {id:'tpl2', nome:'Mediterrâneo', base:'cuscuz', prot:'grao', molho:'balsamico', legs:['pepino','tomate','azeitona'], exs:['ervas','limao']},
+      {id:'tpl3', nome:'Comfort', base:'polentina', prot:'lentilha', molho:'pesto', legs:['couveflor'], exs:['levedura']},
+      {id:'tpl4', nome:'Tex-Mex', base:'arroz', prot:'tempeh', molho:'homus', legs:['pimentao','cebola'], exs:['coentro']},
+      {id:'tpl5', nome:'Verde crocante', base:'quinoa', prot:'edamame', molho:'pesto', legs:['folhas','pepino'], exs:['sementesAbobora']},
+      {id:'tpl6', nome:'Para você (carne)', base:'massa', prot:'tofu', molho:'homus', legs:['brocolis'], exs:[], carne:'bolonhesa'},
+    ];
+
+    // -----------------------------
+    // Helpers
+    // -----------------------------
+    const $ = sel => document.querySelector(sel);
+    const $$ = sel => Array.from(document.querySelectorAll(sel));
+
+    function tagify(arr){
+      return arr.map(t=>`<span class="tag ${/Proteico/i.test(t)?'green':''}">${t}</span>`).join('');
+    }
+    function optRadioHTML(name, item){
+      const tpl = $('#tpl-opt-radio').innerHTML
+        .replace('__NAME__', name)
+        .replace('__ID__', item.id)
+        .replace('__TITLE__', item.nome)
+        .replace('__DESC__', item.porcao ? `${item.porcao}${item.proteina!==undefined?` • ~${item.proteina} g proteína`:''}` : (item.tempo? `${item.tempo}` : ''))
+        .replace('__TAGS__', tagify(item.tags||[]));
+      return tpl;
+    }
+    function optCheckHTML(item){
+      const tpl = $('#tpl-opt-check').innerHTML
+        .replace('__ID__', item.id)
+        .replace('__TITLE__', item.nome)
+        .replace('__DESC__', item.porcao ? `${item.porcao}${item.proteina!==undefined?` • ~${item.proteina} g proteína`:''}` : (item.tempo? `${item.tempo}` : ''))
+        .replace('__TAGS__', tagify([item.grupo, ...(item.tags||[])]));
+      return tpl;
+    }
+
+    // -----------------------------
+    // Render UI
+    // -----------------------------
+    function render(){
+      $('#opts-molhos').innerHTML = molhos.map(m=>optRadioHTML('molho', m)).join('');
+      $('#opts-prot-veg').innerHTML = protVeg.map(p=>optRadioHTML('protveg', p)).join('');
+      $('#opts-base').innerHTML = bases.map(b=>optRadioHTML('base', b)).join('');
+      $('#opts-carnes').innerHTML = carnes.map(c=>optRadioHTML('carne', c)).join('');
+      $('#opts-legumes').innerHTML = legumes.map(l=>optCheckHTML(l)).join('');
+      $('#opts-extras').innerHTML = extras.map(e=>optCheckHTML(e)).join('');
+
+      // Templates
+      $('#templates').innerHTML = templates.map(t=>`<button class="tpl" data-id="${t.id}">⭐ ${t.nome}</button>`).join('');
+
+      // Perfil label
+      updatePerfilUI();
+    }
+
+    // -----------------------------
+    // Estado
+    // -----------------------------
+    const state = {
+      perfil:'veg', // 'veg' | 'oniv'
+      base:null, protveg:null, molho:null, carne:null,
+      legs: new Set(), exs: new Set(),
+    };
+
+    // Carregar de localStorage
+    function loadState(){
+      try{
+        const s = JSON.parse(localStorage.getItem('montePrato_state'));
+        if(s){
+          Object.assign(state, s, {legs:new Set(s.legs||[]), exs:new Set(s.exs||[])});
+        }
+      }catch(e){}
+    }
+    function persist(){
+      const s = {...state, legs:[...state.legs], exs:[...state.exs]};
+      localStorage.setItem('montePrato_state', JSON.stringify(s));
+    }
+
+    // Atribuir inputs com base no estado
+    function applyStateToInputs(){
+      // radios
+      if(state.base) $(`#opts-base input[value="${state.base}"]`)?.setAttribute('checked', true);
+      if(state.protveg) $(`#opts-prot-veg input[value="${state.protveg}"]`)?.setAttribute('checked', true);
+      if(state.molho) $(`#opts-molhos input[value="${state.molho}"]`)?.setAttribute('checked', true);
+      if(state.carne) $(`#opts-carnes input[value="${state.carne}"]`)?.setAttribute('checked', true);
+      // checks
+      state.legs.forEach(id=>{$(`#opts-legumes input[value="${id}"]`)?.setAttribute('checked', true)});
+      state.exs.forEach(id=>{$(`#opts-extras input[value="${id}"]`)?.setAttribute('checked', true)});
+    }
+
+    // -----------------------------
+    // Lógica de negócio
+    // -----------------------------
+    const metaMin = 25, metaMax = 30;
+
+    function findById(arr, id){return arr.find(x=>x.id===id)}
+
+    function calcProteina(){
+      let total = 0;
+      if(state.protveg){ total += (findById(protVeg, state.protveg)?.proteina || 0); }
+      if(state.molho){ total += (findById(molhos, state.molho)?.proteina || 0); }
+      // extras com proteína
+      state.exs.forEach(id=>{ total += (findById(extras, id)?.proteina || 0) });
+      // se perfil onívoro e carne selecionada, soma
+      if(state.perfil==='oniv' && state.carne){ total += (findById(carnes, state.carne)?.proteina || 0); }
+      return Math.round(total);
+    }
+
+    function updateSummary(){
+      // Quem
+      $('#who').textContent = state.perfil==='veg' ? 'Vegetariano' : 'Onívoro';
+      // Proteína
+      const p = calcProteina();
+      $('#protNum').textContent = p;
+      const ratio = Math.max(0, Math.min(100, (p/metaMax)*100));
+      $('#bar').style.width = ratio+'%';
+      const bar = $('#bar');
+      if(p < metaMin){bar.style.filter='saturate(120%)'} else if(p>40){bar.style.filter='hue-rotate(20deg)'} else {bar.style.filter='none'}
+
+      // Selecionados
+      const chips = [];
+      const push = (label,val)=>{ if(val){ chips.push(`<span class="chip">${label}: <strong>${val}</strong></span>`); } };
+      push('Base', findById(bases, state.base)?.nome);
+      push('Proteína veg', findById(protVeg, state.protveg)?.nome+ (state.perfil==='oniv'?' (mantém separado)':''));
+      push('Molho', findById(molhos, state.molho)?.nome);
+      if(state.perfil==='oniv') push('Carne', findById(carnes, state.carne)?.nome + ' (separado)');
+      if(state.legs.size) chips.push(`<span class="chip">Legumes: ${[...state.legs].map(id=>findById(legumes,id)?.nome).join(', ')}</span>`);
+      if(state.exs.size) chips.push(`<span class="chip">Extras: ${[...state.exs].map(id=>findById(extras,id)?.nome).join(', ')}</span>`);
+      $('#selecionados').innerHTML = chips.join(' ');
+    }
+
+    function gerarCompras(){
+      const n = Number($('#qtdPratos').value||4);
+      const lines = [];
+      function addLine(txt){ lines.push(`<label class="task"><input type="checkbox" /> <div>${txt}</div></label>`)}
+      // base
+      if(state.base){ addLine(`<strong>${findById(bases,state.base)?.nome}</strong> — porções: ${n}`); }
+      // proteína
+      if(state.protveg){ addLine(`<strong>${findById(protVeg,state.protveg)?.nome}</strong> — porções: ${n}`); }
+      if(state.perfil==='oniv' && state.carne){ addLine(`<strong>${findById(carnes,state.carne)?.nome}</strong> — porções: ${n}`); }
+      // molho
+      if(state.molho){ addLine(`<strong>${findById(molhos,state.molho)?.nome}</strong> — porções: ${n}`); }
+      // legumes
+      if(state.legs.size){ addLine(`<strong>Legumes</strong>: ${[...state.legs].map(id=>findById(legumes,id)?.nome).join(', ')} — pense em ${Math.max(2, Math.ceil(n*2/3))} bandejas assadas / ${Math.max(2, Math.ceil(n/2))} xícaras de crus`); }
+      // extras
+      if(state.exs.size){ addLine(`<strong>Extras</strong>: ${[...state.exs].map(id=>findById(extras,id)?.nome).join(', ')}`); }
+      $('#compras').innerHTML = lines.join('');
+      persist();
+    }
+
+    function updatePerfilUI(){
+      // mostrar/ocultar bloco de carne
+      $('#sec-carne').classList.toggle('ghost', state.perfil==='veg');
+      // seg buttons
+      $('#perfilVeg').classList.toggle('active', state.perfil==='veg');
+      $('#perfilOniv').classList.toggle('active', state.perfil==='oniv');
+      // aria
+      $('#perfilVeg').setAttribute('aria-selected', state.perfil==='veg');
+      $('#perfilOniv').setAttribute('aria-selected', state.perfil==='oniv');
+      updateSummary();
+    }
+
+    // -----------------------------
+    // Interações
+    // -----------------------------
+    function wire(){
+      // radios e checks
+      $('#builder').addEventListener('change', (e)=>{
+        const t = e.target; if(!t || !t.matches('input')) return;
+        const name = t.getAttribute('name');
+        if(name==='base'){state.base=t.value}
+        else if(name==='protveg'){state.protveg=t.value}
+        else if(name==='molho'){state.molho=t.value}
+        else if(name==='carne'){state.carne=t.value}
+        else if(t.type==='checkbox'){
+          const set = t.closest('#opts-legumes')? state.legs : state.exs;
+          if(t.checked) set.add(t.value); else set.delete(t.value);
+        }
+        persist(); updateSummary();
+      });
+
+      // perfil seg
+      $('#perfilVeg').addEventListener('click', ()=>{state.perfil='veg'; updatePerfilUI(); persist();});
+      $('#perfilOniv').addEventListener('click', ()=>{state.perfil='oniv'; updatePerfilUI(); persist();});
+
+      // templates
+      $('#templates').addEventListener('click', (e)=>{
+        const btn = e.target.closest('.tpl'); if(!btn) return;
+        const tpl = templates.find(x=>x.id===btn.dataset.id); if(!tpl) return;
+        // aplica
+        state.base = tpl.base||null; state.protveg = tpl.prot||null; state.molho = tpl.molho||null; state.legs = new Set(tpl.legs||[]); state.exs = new Set(tpl.exs||[]); state.carne = tpl.carne||null;
+        // atualizar UI
+        render(); applyStateToInputs(); updateResumenAndPersist();
+      });
+
+      // ações
+      $('#btnReset').addEventListener('click', ()=>{
+        state.base=null; state.protveg=null; state.molho=null; state.carne=null; state.legs.clear(); state.exs.clear();
+        render(); applyStateToInputs(); updateResumenAndPersist();
+        $('#compras').innerHTML='';
+      });
+      $('#btnGerarCompras').addEventListener('click', gerarCompras);
+      $('#btnPrint').addEventListener('click', ()=>window.print());
+
+      // salvar/carregar combinação
+      $('#btnSalvar').addEventListener('click', ()=>{
+        const nome = prompt('Nome para salvar esta combinação:');
+        if(!nome) return;
+        const combos = JSON.parse(localStorage.getItem('montePrato_combos')||'{}');
+        combos[nome] = {...state, legs:[...state.legs], exs:[...state.exs]};
+        localStorage.setItem('montePrato_combos', JSON.stringify(combos));
+        alert('Salvo!');
+      });
+      $('#btnCarregar').addEventListener('click', ()=>{
+        const combos = JSON.parse(localStorage.getItem('montePrato_combos')||'{}');
+        const nomes = Object.keys(combos);
+        if(!nomes.length){ alert('Nenhuma combinação salva.'); return; }
+        const nome = prompt('Qual combinação carregar?\n' + nomes.map(n=>`• ${n}`).join('\n'));
+        if(!nome || !combos[nome]) return;
+        const s = combos[nome];
+        Object.assign(state, s, {legs:new Set(s.legs||[]), exs:new Set(s.exs||[])});
+        render(); applyStateToInputs(); updateResumenAndPersist();
+      });
+
+      // Plano domingo check persist
+      $('#planDomingo').addEventListener('change', (e)=>{
+        const t=e.target; if(!t.matches('input[type="checkbox"]')) return;
+        const checks = $$('#planDomingo input[type="checkbox"]').map((c,i)=>c.checked?1:0);
+        localStorage.setItem('montePrato_planChecks', JSON.stringify(checks));
+      })
+    }
+
+    function updateResumenAndPersist(){updateSummary(); persist();}
+
+    // -----------------------------
+    // Plano de domingo (checklist)
+    // -----------------------------
+    const plano = [
+      {t:'Pré-aqueça o forno a 220 °C. Coloque água para ferver. Separe potes e etiquetas.'},
+      {t:'Marinar tofu/tempeh (shoyu + alho + azeite).', d:'10 min'},
+      {t:'Cortar e assar legumes (brócolis, couve-flor, abóbora).', d:'20–25 min'},
+      {t:'Cozinhar quinoa (15 min) e lentilha (20–25 min).', d:'30 min'},
+      {t:'Assar tofu/tempeh (virando na metade).', d:'15–20 min'},
+      {t:'Temperar grão-de-bico; ralar/picar crus; lavar/secar folhas.'},
+      {t:'Preparar molhos: homus, tahine-limão, satay, vinagrete, pesto sem queijo.'},
+      {t:'Esfriar, porcionar (2 pessoas × 2 dias), rotular e gelar.'}
+    ];
+
+    function renderPlano(){
+      const saved = JSON.parse(localStorage.getItem('montePrato_planChecks')||'[]');
+      $('#planDomingo').innerHTML = plano.map((p,i)=>`
+        <label class="task"><input type="checkbox" ${saved[i]? 'checked':''} />
+          <div><div><strong>${p.t}</strong></div>${p.d?`<small>Duração: ${p.d}</small>`:''}</div>
+        </label>`).join('');
+    }
+
+    // -----------------------------
+    // Boot
+    // -----------------------------
+    (function init(){
+      render();
+      loadState();
+      applyStateToInputs();
+      wire();
+      updateSummary();
+      renderPlano();
+      // perfil label meta
+      $('#lblMeta').textContent = `${metaMin}–${metaMax} g`;
+      gerarCompras();
+    })();
+
+  </script>
+</body>
+</html>
