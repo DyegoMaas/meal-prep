@@ -142,9 +142,11 @@
       <div class="subtitle">Meal prep para 2ª e 3ª — com proteína vegetal sempre</div>
       <div class="spacer"></div>
       <div class="toolbar">
+        <select class="btn" id="selectCombo" style="min-width: 200px;">
+          <option value="">Carregar combinação...</option>
+        </select>
         <button class="btn ghost" id="btnReset">Limpar seleções</button>
         <button class="btn" id="btnSalvar">Salvar combinação</button>
-        <button class="btn" id="btnCarregar">Carregar combinação</button>
         <button class="btn primary" id="btnPrint">Imprimir</button>
       </div>
     </div>
@@ -564,16 +566,19 @@
         combos[nome] = {...state, legs:[...state.legs], exs:[...state.exs]};
         localStorage.setItem('montePrato_combos', JSON.stringify(combos));
         alert('Salvo!');
+        populateComboSelector(); // atualiza o seletor
       });
-      $('#btnCarregar').addEventListener('click', ()=>{
+
+      $('#selectCombo').addEventListener('change', (e)=>{
+        const nome = e.target.value;
+        if(!nome) return;
         const combos = JSON.parse(localStorage.getItem('montePrato_combos')||'{}');
-        const nomes = Object.keys(combos);
-        if(!nomes.length){ alert('Nenhuma combinação salva.'); return; }
-        const nome = prompt('Qual combinação carregar?\n' + nomes.map(n=>`• ${n}`).join('\n'));
-        if(!nome || !combos[nome]) return;
+        if(!combos[nome]) return;
         const s = combos[nome];
         Object.assign(state, s, {legs:new Set(s.legs||[]), exs:new Set(s.exs||[])});
         render(); applyStateToInputs(); updateResumenAndPersist();
+        // reseta o seletor para o placeholder
+        e.target.value = '';
       });
 
       // Plano domingo check persist
@@ -585,6 +590,24 @@
     }
 
     function updateResumenAndPersist(){updateSummary(); persist();}
+
+    // -----------------------------
+    // Popula o seletor de combinações
+    // -----------------------------
+    function populateComboSelector(){
+      const combos = JSON.parse(localStorage.getItem('montePrato_combos')||'{}');
+      const nomes = Object.keys(combos);
+      const select = $('#selectCombo');
+      // limpa opções antigas (exceto a primeira)
+      select.innerHTML = '<option value="">Carregar combinação...</option>';
+      // adiciona as combinações salvas
+      nomes.forEach(nome=>{
+        const opt = document.createElement('option');
+        opt.value = nome;
+        opt.textContent = nome;
+        select.appendChild(opt);
+      });
+    }
 
     // -----------------------------
     // Plano de domingo (checklist)
@@ -618,6 +641,7 @@
       wire();
       updateSummary();
       renderPlano();
+      populateComboSelector(); // popula o seletor de combinações
       // perfil label meta
       $('#lblMeta').textContent = `${metaMin}–${metaMax} g`;
       gerarCompras();
