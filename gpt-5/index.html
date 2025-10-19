@@ -6,22 +6,23 @@
   <title>Monte seu Prato — Meal Prep (sem lactose • sem micro-ondas)</title>
   <style>
     :root{
-      --bg:#0b0f14; /* dark slate */
-      --panel:#111823;
-      --muted:#1a2330;
-      --text:#e6edf3;
-      --soft:#b7c5d3;
-      --accent:#55d4a7;
-      --accent-2:#7aa2f7;
-      --danger:#ff6b6b;
-      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --bg:#0a0e1a; /* dark slate */
+      --panel:#1a2332;
+      --muted:#243447;
+      --text:#f0f6fc;
+      --soft:#c9d9e8;
+      --accent:#00e5a0;
+      --accent-2:#4db8ff;
+      --accent-3:#ff6ec7;
+      --danger:#ff5757;
+      --shadow:0 10px 30px rgba(0,0,0,.4);
       --radius:16px;
     }
     *{box-sizing:border-box}
     html,body{height:100%}
     body{
       margin:0; font:16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
-      background:radial-gradient(1200px 800px at 20% -20%, #122030 0%, #0b0f14 55%);
+      background:radial-gradient(1200px 800px at 20% -20%, #1a3050 0%, #0a0e1a 55%);
       color:var(--text);
     }
     header{
@@ -34,18 +35,19 @@
     .title h1{margin:0; font-size:clamp(20px, 3.5vw, 32px)}
     .title .subtitle{color:var(--soft); font-size:14px}
     .pill{
-      background:linear-gradient(180deg, #172233, #101725); border:1px solid rgba(255,255,255,.08); color:var(--soft);
+      background:linear-gradient(180deg, #243447, #1a2838); border:1px solid rgba(0,229,160,.2); color:var(--soft);
       border-radius:999px; padding:6px 12px; font-size:13px; display:inline-flex; align-items:center; gap:8px
     }
     .btn{
-      appearance:none; border:1px solid rgba(255,255,255,.08); background:linear-gradient(180deg,#1c2839,#121a28);
-      color:var(--text); padding:10px 14px; border-radius:12px; cursor:pointer; 
+      appearance:none; border:1px solid rgba(77,184,255,.15); background:linear-gradient(180deg,#243447,#1a2838);
+      color:var(--text); padding:10px 14px; border-radius:12px; cursor:pointer;
       transition:.2s transform ease, .2s box-shadow ease, .2s border-color ease, .2s background ease;
       box-shadow:var(--shadow);
     }
-    .btn:hover{transform:translateY(-1px); border-color:rgba(255,255,255,.16)}
-    .btn.primary{background:linear-gradient(180deg, #1f3b2f, #15261e); border-color:rgba(85,212,167,.35)}
-    .btn.ghost{background:transparent; border-color:rgba(255,255,255,.12)}
+    .btn:hover{transform:translateY(-1px); border-color:rgba(77,184,255,.4); box-shadow:0 10px 30px rgba(77,184,255,.15)}
+    .btn.primary{background:linear-gradient(180deg, #00a876, #008c62); border-color:rgba(0,229,160,.5); color:#fff}
+    .btn.primary:hover{box-shadow:0 10px 30px rgba(0,229,160,.3)}
+    .btn.ghost{background:transparent; border-color:rgba(255,255,255,.15)}
     .btn.small{padding:6px 10px; font-size:13px}
     .spacer{flex:1}
 
@@ -75,29 +77,30 @@
     .opt input{margin-top:4px}
     .opt .meta{font-size:12px; color:var(--soft)}
     .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px}
-    .tag{font-size:11px; padding:3px 8px; border-radius:999px; border:1px solid rgba(255,255,255,.1); background:rgba(122,162,247,.08)}
-    .tag.green{background:rgba(85,212,167,.08); border-color:rgba(85,212,167,.28)}
-    .tag.warn{background:rgba(255,107,107,.08); border-color:rgba(255,107,107,.28)}
+    .tag{font-size:11px; padding:3px 8px; border-radius:999px; border:1px solid rgba(77,184,255,.3); background:rgba(77,184,255,.12)}
+    .tag.green{background:rgba(0,229,160,.12); border-color:rgba(0,229,160,.4)}
+    .tag.warn{background:rgba(255,87,87,.12); border-color:rgba(255,87,87,.4)}
 
     .toolbar{display:flex; flex-wrap:wrap; gap:8px}
 
     .summary{
       display:grid; gap:12px
     }
-    .summary .totals{padding:14px; border:1px solid rgba(255,255,255,.06); border-radius:14px; background:linear-gradient(180deg,#0f1a14,#0e1712)}
+    .summary .totals{padding:14px; border:1px solid rgba(0,229,160,.2); border-radius:14px; background:linear-gradient(180deg,#0f2a1a,#0a1f12)}
     .summary .row{display:flex; gap:10px; align-items:center}
-    .progress{height:12px; border-radius:999px; background:#0a1219; border:1px solid rgba(255,255,255,.07); overflow:hidden}
-    .progress>span{display:block; height:100%; background:linear-gradient(90deg, var(--accent), var(--accent-2)); width:0%}
+    .progress{height:12px; border-radius:999px; background:#0a1219; border:1px solid rgba(0,229,160,.2); overflow:hidden}
+    .progress>span{display:block; height:100%; background:linear-gradient(90deg, var(--accent), var(--accent-2)); width:0%; box-shadow:0 0 10px rgba(0,229,160,.4)}
 
     .chips{display:flex; flex-wrap:wrap; gap:8px}
     .chip{padding:6px 10px; border-radius:999px; border:1px dashed rgba(255,255,255,.2); font-size:12px}
 
     .chooser{display:flex; gap:8px; flex-wrap:wrap}
     .seg{
-      background:var(--muted); border:1px solid rgba(255,255,255,.08); border-radius:12px; display:inline-flex; padding:4px
+      background:var(--muted); border:1px solid rgba(77,184,255,.2); border-radius:12px; display:inline-flex; padding:4px
     }
-    .seg button{background:transparent; border:none; color:var(--soft); padding:6px 10px; border-radius:8px; cursor:pointer}
-    .seg button.active{background:linear-gradient(180deg,#1c2839,#121a28); color:var(--text)}
+    .seg button{background:transparent; border:none; color:var(--soft); padding:6px 10px; border-radius:8px; cursor:pointer; transition:.2s}
+    .seg button:hover{color:var(--accent-2)}
+    .seg button.active{background:linear-gradient(180deg,#4db8ff,#3a9de6); color:#fff; box-shadow:0 4px 12px rgba(77,184,255,.3)}
 
     .preplist{display:grid; gap:8px}
     .task{display:flex; gap:10px; align-items:flex-start; padding:10px; border:1px solid rgba(255,255,255,.06); border-radius:12px; background:linear-gradient(180deg,#121a27, #0f1622)}
