@@ -76,6 +76,17 @@
     }
     .opt input{margin-top:4px}
     .opt .meta{font-size:12px; color:var(--soft)}
+    .opt .receita{
+      font-size:11px;
+      color:var(--soft);
+      margin-top:8px;
+      padding:8px;
+      background:rgba(0,0,0,.2);
+      border-radius:8px;
+      border-left:2px solid var(--accent);
+      white-space:pre-line;
+      line-height:1.6;
+    }
     .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px}
     .tag{font-size:11px; padding:3px 8px; border-radius:999px; border:1px solid rgba(77,184,255,.3); background:rgba(77,184,255,.12)}
     .tag.green{background:rgba(0,229,160,.12); border-color:rgba(0,229,160,.4)}
@@ -217,8 +228,13 @@
             <div class="sec-bd options" id="opts-extras"></div>
           </div>
 
+          <div class="section ghost" id="sec-marinadas">
+            <div class="sec-hd"><h3>🍗 Marinadas de Frango (para você)</h3></div>
+            <div class="sec-bd options" id="opts-marinadas"></div>
+          </div>
+
           <div class="section ghost" id="sec-carne">
-            <div class="sec-hd"><h3>Carne (opcional, para prato onívoro)</h3></div>
+            <div class="sec-hd"><h3>Outras Carnes (opcional)</h3></div>
             <div class="sec-bd options" id="opts-carnes"></div>
           </div>
 
@@ -363,8 +379,146 @@
       {id:'levedura', nome:'Levedura nutricional', proteina:3, porcao:'1 col. sopa', tags:['Sabor “queijo”']},
     ];
 
+    const marinadas = [
+      {
+        id:'grego',
+        nome:'Frango Estilo Grego',
+        proteina:30,
+        porcao:'120–150 g',
+        tags:['Marinada'],
+        receita: `• 1/2 xícara de iogurte natural
+• 2 dentes de alho picados
+• 1/4 pepino ralado
+• 1 colher (sopa) de suco de limão
+• 1 colher (sopa) de hortelã picada
+• 1 colher (sopa) de dill (endro)
+• 1 colher (sopa) de azeite`
+      },
+      {
+        id:'chimichurri',
+        nome:'Frango Chimichurri Tradicional',
+        proteina:30,
+        porcao:'120–150 g',
+        tags:['Marinada'],
+        receita: `• 1/2 xícara de salsinha fresca picada
+• 2 colheres (sopa) de orégano seco
+• 3 dentes de alho picados
+• 1/4 xícara de vinagre de vinho tinto
+• 1/2 xícara de azeite
+• Pimenta calabresa a gosto
+• Suco de 1 limão`
+      },
+      {
+        id:'mostardaMel',
+        nome:'Frango Mostarda e Mel',
+        proteina:30,
+        porcao:'120–150 g',
+        tags:['Marinada'],
+        receita: `• 1/4 xícara de mel
+• 2 colheres (sopa) de mostarda dijon
+• 2 colheres (sopa) de azeite de oliva
+• 1 colher (sopa) de vinagre
+• 1 colher (chá) de suco de limão
+• Sal e pimenta a gosto`
+      },
+      {
+        id:'amendoimTailandes',
+        nome:'Frango Amendoim ao Estilo Tailandês',
+        proteina:30,
+        porcao:'120–150 g',
+        tags:['Marinada'],
+        receita: `• 1/4 xícara de pasta de amendoim
+• 1/4 xícara de leite de coco light
+• 2 colheres (sopa) de molho de soja
+• 1 colher (sopa) de mel
+• 1 colher (sopa) de suco de limão
+• 1 dente de alho picado
+• Pimenta a gosto (dedo de moça)`
+      },
+      {
+        id:'teriyaki',
+        nome:'Frango Teriyaki',
+        proteina:30,
+        porcao:'120–150 g',
+        tags:['Marinada'],
+        receita: `• 2 colheres (sopa) de azeite de oliva
+• 1 colher (sopa) de açúcar mascavo
+• 2 colheres (sopa) de molho shoyu light
+• 1 colher (chá) de alho picado
+• 1/2 colher (chá) de sementes de gergelim
+• Sal e pimenta a gosto`
+      },
+      {
+        id:'barbecue',
+        nome:'Frango Barbecue Caseira',
+        proteina:30,
+        porcao:'120–150 g',
+        tags:['Marinada'],
+        receita: `• 3 colheres (sopa) de molho barbecue
+• 1 colher (sopa) de mel
+• 1 colher (sopa) de vinagre de maçã
+• 2 colheres (sopa) de azeite de oliva
+• 2 dentes de alho amassados
+• 1 colher (chá) de páprica defumada
+• 1/2 colher (chá) de pimenta-do-reino
+• Sal a gosto`
+      },
+      {
+        id:'curcumaLaranja',
+        nome:'Frango Cúrcuma e Laranja',
+        proteina:30,
+        porcao:'120–150 g',
+        tags:['Marinada'],
+        receita: `• 1/2 xícara de suco natural de laranja
+• 2 colheres (sopa) de azeite de oliva
+• 1 colher (chá) de páprica doce (ou defumada, se preferir)
+• 1/2 colher (chá) de cominho em pó
+• 1 colher (sopa) de mel (ou 1 colher (chá) de adoçante natural, se quiser versão sem açúcar)`
+      },
+      {
+        id:'iogurteChia',
+        nome:'Frango Iogurte com Chia',
+        proteina:30,
+        porcao:'120–150 g',
+        tags:['Marinada'],
+        receita: `• 1 pote de iogurte natural
+• 1 colher (sopa) de chia
+• Suco de 1/2 limão
+• 1 colher (sopa) de azeite
+• 1 colher (sopa) de salsinha picada
+• 1 colher (sopa) de cebolinha picada
+• Sal e pimenta-do-reino a gosto`
+      },
+      {
+        id:'curryCoco',
+        nome:'Frango Curry com Leite de Coco',
+        proteina:30,
+        porcao:'120–150 g',
+        tags:['Marinada'],
+        receita: `• 200 ml de leite de coco light
+• 1 colher (sopa) de azeite de oliva
+• 1 colher (chá) de curry em pó
+• Suco de 1/2 limão ou de 1 laranja pequena
+• 1 dente de alho picado
+• Sal e pimenta-do-reino a gosto`
+      },
+      {
+        id:'italiana',
+        nome:'Frango Marinada Italiana',
+        proteina:30,
+        porcao:'120–150 g',
+        tags:['Marinada'],
+        receita: `• 1/2 colher (sopa) de azeite de oliva
+• 2 colheres (sopa) de extrato de tomate
+• 50 ml de água
+• 2 dentes de alho picados
+• 1/4 de cebola ralada
+• Folhas de manjericão
+• Sal e pimenta calabresa a gosto`
+      },
+    ];
+
     const carnes = [
-      {id:'frango', nome:'Frango desfiado temperado', proteina:30, porcao:'120–150 g', tags:['3–5 min frigideira']},
       {id:'bolonhesa', nome:'Carne moída ao molho', proteina:26, porcao:'150 g', tags:['Panela 4–6 min']},
       {id:'bife', nome:'Bife fatiado', proteina:28, porcao:'130 g', tags:['1–2 min por lado']},
     ];
@@ -388,11 +542,13 @@
       return arr.map(t=>`<span class="tag ${/Proteico/i.test(t)?'green':''}">${t}</span>`).join('');
     }
     function optRadioHTML(name, item){
+      const desc = item.porcao ? `${item.porcao}${item.proteina!==undefined?` • ~${item.proteina} g proteína`:''}` : (item.tempo? `${item.tempo}` : '');
+      const receita = item.receita ? `<div class="receita"><strong>Receita:</strong><br>${item.receita}</div>` : '';
       const tpl = $('#tpl-opt-radio').innerHTML
         .replace('__NAME__', name)
         .replace('__ID__', item.id)
         .replace('__TITLE__', item.nome)
-        .replace('__DESC__', item.porcao ? `${item.porcao}${item.proteina!==undefined?` • ~${item.proteina} g proteína`:''}` : (item.tempo? `${item.tempo}` : ''))
+        .replace('__DESC__', desc + receita)
         .replace('__TAGS__', tagify(item.tags||[]));
       return tpl;
     }
@@ -412,6 +568,7 @@
       $('#opts-molhos').innerHTML = molhos.map(m=>optRadioHTML('molho', m)).join('');
       $('#opts-prot-veg').innerHTML = protVeg.map(p=>optRadioHTML('protveg', p)).join('');
       $('#opts-base').innerHTML = bases.map(b=>optRadioHTML('base', b)).join('');
+      $('#opts-marinadas').innerHTML = marinadas.map(m=>optRadioHTML('marinada', m)).join('');
       $('#opts-carnes').innerHTML = carnes.map(c=>optRadioHTML('carne', c)).join('');
       $('#opts-legumes').innerHTML = legumes.map(l=>optCheckHTML(l)).join('');
       $('#opts-extras').innerHTML = extras.map(e=>optCheckHTML(e)).join('');
@@ -428,7 +585,7 @@
     // -----------------------------
     const state = {
       perfil:'veg', // 'veg' | 'oniv'
-      base:null, protveg:null, molho:null, carne:null,
+      base:null, protveg:null, molho:null, marinada:null, carne:null,
       legs: new Set(), exs: new Set(),
     };
 
@@ -452,6 +609,7 @@
       if(state.base) $(`#opts-base input[value="${state.base}"]`)?.setAttribute('checked', true);
       if(state.protveg) $(`#opts-prot-veg input[value="${state.protveg}"]`)?.setAttribute('checked', true);
       if(state.molho) $(`#opts-molhos input[value="${state.molho}"]`)?.setAttribute('checked', true);
+      if(state.marinada) $(`#opts-marinadas input[value="${state.marinada}"]`)?.setAttribute('checked', true);
       if(state.carne) $(`#opts-carnes input[value="${state.carne}"]`)?.setAttribute('checked', true);
       // checks
       state.legs.forEach(id=>{$(`#opts-legumes input[value="${id}"]`)?.setAttribute('checked', true)});
@@ -471,7 +629,8 @@
       if(state.molho){ total += (findById(molhos, state.molho)?.proteina || 0); }
       // extras com proteína
       state.exs.forEach(id=>{ total += (findById(extras, id)?.proteina || 0) });
-      // se perfil onívoro e carne selecionada, soma
+      // se perfil onívoro e marinada ou carne selecionada, soma
+      if(state.perfil==='oniv' && state.marinada){ total += (findById(marinadas, state.marinada)?.proteina || 0); }
       if(state.perfil==='oniv' && state.carne){ total += (findById(carnes, state.carne)?.proteina || 0); }
       return Math.round(total);
     }
@@ -493,7 +652,8 @@
       push('Base', findById(bases, state.base)?.nome);
       push('Proteína veg', findById(protVeg, state.protveg)?.nome+ (state.perfil==='oniv'?' (mantém separado)':''));
       push('Molho', findById(molhos, state.molho)?.nome);
-      if(state.perfil==='oniv') push('Carne', findById(carnes, state.carne)?.nome + ' (separado)');
+      if(state.perfil==='oniv' && state.marinada) push('Marinada', findById(marinadas, state.marinada)?.nome + ' (separado)');
+      if(state.perfil==='oniv' && state.carne) push('Carne', findById(carnes, state.carne)?.nome + ' (separado)');
       if(state.legs.size) chips.push(`<span class="chip">Legumes: ${[...state.legs].map(id=>findById(legumes,id)?.nome).join(', ')}</span>`);
       if(state.exs.size) chips.push(`<span class="chip">Extras: ${[...state.exs].map(id=>findById(extras,id)?.nome).join(', ')}</span>`);
       $('#selecionados').innerHTML = chips.join(' ');
@@ -507,6 +667,7 @@
       if(state.base){ addLine(`<strong>${findById(bases,state.base)?.nome}</strong> — porções: ${n}`); }
       // proteína
       if(state.protveg){ addLine(`<strong>${findById(protVeg,state.protveg)?.nome}</strong> — porções: ${n}`); }
+      if(state.perfil==='oniv' && state.marinada){ addLine(`<strong>${findById(marinadas,state.marinada)?.nome}</strong> — porções: ${n}`); }
       if(state.perfil==='oniv' && state.carne){ addLine(`<strong>${findById(carnes,state.carne)?.nome}</strong> — porções: ${n}`); }
       // molho
       if(state.molho){ addLine(`<strong>${findById(molhos,state.molho)?.nome}</strong> — porções: ${n}`); }
@@ -519,7 +680,8 @@
     }
 
     function updatePerfilUI(){
-      // mostrar/ocultar bloco de carne
+      // mostrar/ocultar blocos de carne e marinadas
+      $('#sec-marinadas').classList.toggle('ghost', state.perfil==='veg');
       $('#sec-carne').classList.toggle('ghost', state.perfil==='veg');
       // seg buttons
       $('#perfilVeg').classList.toggle('active', state.perfil==='veg');
@@ -541,6 +703,7 @@
         if(name==='base'){state.base=t.value}
         else if(name==='protveg'){state.protveg=t.value}
         else if(name==='molho'){state.molho=t.value}
+        else if(name==='marinada'){state.marinada=t.value}
         else if(name==='carne'){state.carne=t.value}
         else if(t.type==='checkbox'){
           const set = t.closest('#opts-legumes')? state.legs : state.exs;
@@ -565,7 +728,7 @@
 
       // ações
       $('#btnReset').addEventListener('click', ()=>{
-        state.base=null; state.protveg=null; state.molho=null; state.carne=null; state.legs.clear(); state.exs.clear();
+        state.base=null; state.protveg=null; state.molho=null; state.marinada=null; state.carne=null; state.legs.clear(); state.exs.clear();
         render(); applyStateToInputs(); updateResumenAndPersist();
         $('#compras').innerHTML='';
       });
