@@ -114,7 +114,18 @@
     /* forms */
     label{display:block}
     input[type="number"], input[type="text"], select{
-      background:#0a1219; border:1px solid rgba(255,255,255,.1); color:var(--text); border-radius:10px; padding:8px 10px; width:100%
+      background:#0a1219; border:1px solid rgba(255,255,255,.1); color:var(--text); border-radius:10px; padding:8px 10px; width:100%; cursor:pointer;
+    }
+    select:hover{border-color:rgba(255,255,255,.16)}
+    select option{
+      background:#1a2330;
+      color:#ffffff;
+      padding:10px;
+      font-size:14px;
+    }
+    select option:hover, select option:checked{
+      background:#2a3340;
+      color:#ffffff;
     }
     .inline{display:flex; gap:8px; align-items:center}
 
